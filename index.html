@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <button class="btn btn-outline btn-top-right" id="btnAdminLogin">🔒 Login Admin</button>
+
+    <span class="handwriting">Our Journey Together</span>
+    <h1>Album Kenangan Kerja</h1>
+    <p>Catatan perjalanan karier, momen seru bareng tim, dan pencapaian berharga.</p>
+    <div class="header-actions">
+        <!-- Bisa diakses publik tanpa login admin -->
+        <button class="btn" id="btnOpenCreate">+ Tambah Kenangan</button>
+
+        <!-- Panel Khusus Admin (Muncul saat sudah login) -->
+        <div id="adminControls" style="display: none; gap: 10px; flex-wrap: wrap; justify-content: center;">
+            <button class="btn btn-outline" id="btnExport">📥 Export Backup</button>
+            <label class="btn btn-outline" style="margin: 0; cursor: pointer;">
+                📤 Import Backup
+                <input type="file" id="inputImport" accept=".json" style="display: none;">
+            </label>
+            <button class="btn btn-danger" id="btnAdminLogout">Keluar Admin</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- FORM CREATE & UPDATE -->
+    <section class="panel-form" id="formSection" style="display: none;">
+        <div class="form-header">
+            <h3 id="formTitle">Tambah Kenangan Baru</h3>
+            <button type="button" class="btn-close" id="btnCloseForm">✕</button>
+        </div>
+        <form id="memoryForm">
+            <input type="hidden" id="editId">
+
+            <div class="grid-2">
+                <div>
+                    <label for="judul">Judul Kenangan *</label>
+                    <input type="text" id="judul" placeholder="Contoh: Rilis Produk Perdana" required>
+                </div>
+                <div>
+                    <label for="cabang">Cabang</label>
+                    <input type="text" id="cabang" placeholder="Contoh: MJL003">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label for="tanggal">Tanggal *</label>
+                    <input type="date" id="tanggal" required>
+                </div>
+                <div>
+                    <label for="kategori">Kategori *</label>
+                    <select id="kategori">
+                        <option value="First Day">First Day</option>
+                        <option value="Team Hangout">Team Hangout</option>
+                        <option value="Project & Lembur">Project & Lembur</option>
+                        <option value="Random">Random</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="foto">Foto Momen <small id="fotoHint">(Wajib untuk data baru)</small></label>
+            <input type="file" id="foto" accept="image/*">
+
+            <label for="cerita">Cerita Lengkap *</label>
+            <textarea id="cerita" rows="4" placeholder="Tuliskan detail kejadian atau kesanmu..." required></textarea>
+
+            <div class="form-actions">
+                <button type="submit" class="btn" id="btnSubmitForm">Simpan Kenangan</button>
+                <button type="button" class="btn btn-outline" id="btnCancelForm">Batal</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- FILTER & PENCARIAN (READ) -->
+    <section class="toolbar">
+        <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-cat="all">Semua</button>
+            <button class="filter-btn" data-cat="First Day">First Day</button>
+            <button class="filter-btn" data-cat="Team Hangout">Team Hangout</button>
+            <button class="filter-btn" data-cat="Project & Lembur">Project & Lembur</button>
+            <button class="filter-btn" data-cat="Random">Random</button>
+        </div>
+        <input type="text" id="searchInput" class="search-box" placeholder="Cari judul atau cerita...">
+    </section>
+
+    <!-- GRID KARTU KENANGAN -->
+    <section class="memory-grid" id="memoryGrid"></section>
+
+    <!-- BUKU PESAN REKAN KERJA -->
+    <section class="guestbook">
+        <div style="text-align: center; margin-bottom: 24px;">
+            <span class="handwriting">Leave a Note</span>
+            <h2>Pesan & Kesan Rekan Kerja</h2>
+        </div>
+
+        <div class="grid-2">
+            <form class="panel-form" id="msgForm" style="margin-bottom: 0;">
+                <h3>Tulis Pesan</h3>
+                <label>Nama *</label>
+                <input type="text" id="pengirim" placeholder="Nama rekan kerja" required>
+
+                <label>Divisi / Jabatan</label>
+                <input type="text" id="jabatan" placeholder="Contoh: Tim Engineering">
+
+                <label>Pesan *</label>
+                <textarea id="pesan" rows="3" placeholder="Tulis pesan berkesan..." required></textarea>
+
+                <button type="submit" class="btn">Kirim Pesan</button>
+            </form>
+
+            <div>
+                <div id="pendingMsgSection" style="display: none; margin-bottom: 24px;">
+                    <h3>Menunggu Persetujuan Admin</h3>
+                    <div class="msg-list" id="pendingMsgList"></div>
+                </div>
+
+                <h3>Daftar Pesan</h3>
+                <div class="msg-list" id="msgList"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- MODAL DETAIL KENANGAN -->
+<div class="modal-backdrop" id="detailModal" style="display: none;">
+    <div class="modal-content">
+        <button class="btn-close modal-close" id="btnCloseModal">✕</button>
+        <img id="modalImg" src="" alt="">
+        <div class="card-meta" id="modalMeta"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalStory" style="margin-top: 12px; white-space: pre-line;"></p>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
